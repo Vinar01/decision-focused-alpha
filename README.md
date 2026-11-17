@@ -8,6 +8,7 @@ The result is **inconclusive and economically negative**. DFL's point-estimated 
 
 ## Read the evidence first
 
+- [Full project explanation and outcome record](docs/project_full_explanation.md)
 - [Research report (PDF)](reports/research_report.pdf) and [Markdown report](reports/research_report.md)
 - [Primary comparisons](reports/tables/primary_comparisons.csv), [all 54 strategy/seed/ablation records](reports/tables/metrics.csv), [50 validation candidates](artifacts/limited_equity_v2/validation_candidates.csv)
 - [Paper and mathematical audit](docs/paper_analysis.md), [source-faithful reproduction results](docs/reproduction_results.md)
