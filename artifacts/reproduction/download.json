@@ -1,0 +1,41 @@
+{
+  "name": "download",
+  "status": "completed",
+  "command": [
+    "/Users/evi/Documents/ChatGPT/ICML thing/.venv/bin/python",
+    "src/data_generator.py",
+    "--data",
+    "euro50",
+    "--start",
+    "2016-01-01",
+    "--end",
+    "2025-12-31"
+  ],
+  "cwd": "/Users/evi/Documents/ChatGPT/ICML thing/third_party/Diffble-card-SR",
+  "environment": {
+    "utc": "2026-11-17T18:19:16.673022+00:00",
+    "python": "3.12.14",
+    "platform": "macOS-15.4.1-arm64-arm-64bit",
+    "git_commit": "HEAD",
+    "git_dirty": true,
+    "source_hashes": {
+      "src/dfalpha/__init__.py": "63ceb7a6e2ad5f2f9c5ccd671c09df8ac98011b68c34c52bf466cf8268c76585",
+      "src/dfalpha/utils.py": "3cd62a969509d1397704caaa0b3735bff3a40baf1daa9c47d524d9f0cbb3ac10",
+      "scripts/download_data.py": "f69106706b333ad021460484a1f87841c2af4b2092709f3b5945281c4c6d4396",
+      "scripts/reproduce.py": "4bd677d3368d2beb08fa105b039507f17711d46dba0566b5f3e31c088d3c6246"
+    },
+    "packages": {
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "torch": "2.5.1",
+      "cvxpy": "1.7.3",
+      "cvxpylayers": "0.1.9",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "scs": "3.2.8"
+    }
+  },
+  "exit_code": 0,
+  "seconds": 6.342470958014019,
+  "dataset_sha256": "220da4162f6b6d504d2e22b12807a932b3fc5e39b3759fb6a3c7ee3f172d0cf2"
+}

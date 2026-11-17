@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="9" time="7.180" timestamp="2026-11-17T23:55:36.125907+05:30" hostname="Visheshes-MacBook-Pro.local"><testcase classname="tests.test_core" name="test_feature_hand_examples_and_prefix_invariance" time="0.090" /><testcase classname="tests.test_core" name="test_labels_and_splits" time="0.110" /><testcase classname="tests.test_core" name="test_risk_not_future_and_missing_prices" time="0.245" /><testcase classname="tests.test_core" name="test_dpp_feasibility_sparsity_and_analytic_optimum" time="0.002"><failure message="ValueError: The layer's parameters must exactly match problem.parameters">cfg = {'name': 'limited_equity_v1', 'dataset': 'us_liquid_fixed_v1', 'start': '2013-01-01', 'end': '2026-01-01', ...}
+
+    def test_dpp_feasibility_sparsity_and_analytic_optimum(cfg):
+        c={**cfg,"beta_limit":None,"risk_aversion":1.,"turnover_penalty":0.,"annual_vol_limit":10.,"gross_limit":10.}
+&gt;       o=NeutralOptimizer(4,c)
+          ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_core.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dfalpha/optimization.py:26: in __init__
+    self.layer = CvxpyLayer(self.problem, parameters=self.params, variables=[w])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = CvxpyLayer()
+problem = Problem(Minimize(Expression(CONVEX, UNKNOWN, ())), [Equality(Expression(AFFINE, UNKNOWN, ()), Constant(CONSTANT, ZERO,...NONNEGATIVE, ())), Inequality(Expression(CONVEX, NONNEGATIVE, (4,))), Inequality(Expression(CONVEX, NONNEGATIVE, ()))])
+parameters = [Parameter((4,)), Parameter((4, 4)), Parameter((4,)), Parameter((4,), nonneg=True), Parameter((4,))]
+variables = [Variable((4,), var1)], gp = False, custom_method = None
+
+    def __init__(self, problem, parameters, variables, gp=False, custom_method=None):
+        """Construct a CvxpyLayer
+    
+        Args:
+          problem: The CVXPY problem; must be DPP.
+          parameters: A list of CVXPY Parameters in the problem; the order
+                      of the Parameters determines the order in which parameter
+                      values must be supplied in the forward pass. Must include
+                      every parameter involved in problem.
+          variables: A list of CVXPY Variables in the problem; the order of the
+                     Variables determines the order of the optimal variable
+                     values returned from the forward pass.
+          gp: Whether to parse the problem using DGP (True or False).
+          custom_method: A tuple of two custom methods for the forward and
+                      backward pass.
+        """
+        super(CvxpyLayer, self).__init__()
+    
+        if custom_method is None:
+            self._forward_numpy, self._backward_numpy = forward_numpy, backward_numpy
+        else:
+            self._forward_numpy, self._backward_numpy = custom_method
+    
+        self.gp = gp
+        if self.gp:
+            if not problem.is_dgp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+        else:
+            if not problem.is_dcp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+    
+        if not set(problem.parameters()) == set(parameters):
+&gt;           raise ValueError("The layer's parameters must exactly match "
+                             "problem.parameters")
+E           ValueError: The layer's parameters must exactly match problem.parameters
+
+.venv/lib/python3.12/site-packages/cvxpylayers/torch/cvxpylayer.py:91: ValueError</failure></testcase><testcase classname="tests.test_core" name="test_cholesky_identity_and_sector_constraint" time="0.020" /><testcase classname="tests.test_core" name="test_gradient_finite_difference" time="0.003"><failure message="ValueError: The layer's parameters must exactly match problem.parameters">cfg = {'name': 'limited_equity_v1', 'dataset': 'us_liquid_fixed_v1', 'start': '2013-01-01', 'end': '2026-01-01', ...}
+
+    def test_gradient_finite_difference(cfg):
+        seed_all(1)
+        c={**cfg,"risk_aversion":1.,"turnover_penalty":0.,"beta_limit":None,"annual_vol_limit":10.,"gross_limit":10.}
+&gt;       o=NeutralOptimizer(4,c)
+          ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_core.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dfalpha/optimization.py:26: in __init__
+    self.layer = CvxpyLayer(self.problem, parameters=self.params, variables=[w])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = CvxpyLayer()
+problem = Problem(Minimize(Expression(CONVEX, UNKNOWN, ())), [Equality(Expression(AFFINE, UNKNOWN, ()), Constant(CONSTANT, ZERO,...NONNEGATIVE, ())), Inequality(Expression(CONVEX, NONNEGATIVE, (4,))), Inequality(Expression(CONVEX, NONNEGATIVE, ()))])
+parameters = [Parameter((4,)), Parameter((4, 4)), Parameter((4,)), Parameter((4,), nonneg=True), Parameter((4,))]
+variables = [Variable((4,), var421)], gp = False, custom_method = None
+
+    def __init__(self, problem, parameters, variables, gp=False, custom_method=None):
+        """Construct a CvxpyLayer
+    
+        Args:
+          problem: The CVXPY problem; must be DPP.
+          parameters: A list of CVXPY Parameters in the problem; the order
+                      of the Parameters determines the order in which parameter
+                      values must be supplied in the forward pass. Must include
+                      every parameter involved in problem.
+          variables: A list of CVXPY Variables in the problem; the order of the
+                     Variables determines the order of the optimal variable
+                     values returned from the forward pass.
+          gp: Whether to parse the problem using DGP (True or False).
+          custom_method: A tuple of two custom methods for the forward and
+                      backward pass.
+        """
+        super(CvxpyLayer, self).__init__()
+    
+        if custom_method is None:
+            self._forward_numpy, self._backward_numpy = forward_numpy, backward_numpy
+        else:
+            self._forward_numpy, self._backward_numpy = custom_method
+    
+        self.gp = gp
+        if self.gp:
+            if not problem.is_dgp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+        else:
+            if not problem.is_dcp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+    
+        if not set(problem.parameters()) == set(parameters):
+&gt;           raise ValueError("The layer's parameters must exactly match "
+                             "problem.parameters")
+E           ValueError: The layer's parameters must exactly match problem.parameters
+
+.venv/lib/python3.12/site-packages/cvxpylayers/torch/cvxpylayer.py:91: ValueError</failure></testcase><testcase classname="tests.test_core" name="test_short_pnl_turnover_drift_and_zero" time="0.203" /><testcase classname="tests.test_core" name="test_training_checkpoint_and_reproducibility" time="0.719"><failure message="ValueError: The layer's parameters must exactly match problem.parameters">cfg = {'name': 'limited_equity_v1', 'dataset': 'us_liquid_fixed_v1', 'start': '2013-01-01', 'end': '2026-01-01', ...}
+panel = Panel(close=                     A           B  ...           E           F
+2015-01-01   99.360264   99.835418  ...   ...3
+2018-06-12    120.421708
+2018-06-13    119.818644
+Freq: B, Length: 900, dtype: float64, manifest={'synthetic': True})
+tmp_path = PosixPath('/private/var/folders/2l/894d7_gs3d57wjgjbnjr6mkm0000gn/T/pytest-of-evi/pytest-0/test_training_checkpoint_and_r0')
+
+    def test_training_checkpoint_and_reproducibility(cfg,panel,tmp_path):
+        _,f=build_features(panel,1);s=prepare_samples(panel,f,cfg)
+        s=s.subset(np.arange(len(s.x))&lt;10)
+        # Controlled target: known feature-linear predictive signal.
+        s.y=s.x[:,:,0]*.01
+        c={**cfg,"epochs":5,"training_block":10,"beta_limit":None,"turnover_penalty":0.}
+&gt;       model,h=train_mlp(s,c,16,0.)
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_core.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dfalpha/models.py:46: in train_mlp
+    layer=NeutralOptimizer(len(s.assets),cfg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/dfalpha/optimization.py:26: in __init__
+    self.layer = CvxpyLayer(self.problem, parameters=self.params, variables=[w])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = CvxpyLayer()
+problem = Problem(Minimize(Expression(CONVEX, UNKNOWN, ())), [Equality(Expression(AFFINE, UNKNOWN, ()), Constant(CONSTANT, ZERO,...NONNEGATIVE, ())), Inequality(Expression(CONVEX, NONNEGATIVE, (6,))), Inequality(Expression(CONVEX, NONNEGATIVE, ()))])
+parameters = [Parameter((6,)), Parameter((6, 6)), Parameter((6,)), Parameter((6,), nonneg=True), Parameter((6,))]
+variables = [Variable((6,), var1296)], gp = False, custom_method = None
+
+    def __init__(self, problem, parameters, variables, gp=False, custom_method=None):
+        """Construct a CvxpyLayer
+    
+        Args:
+          problem: The CVXPY problem; must be DPP.
+          parameters: A list of CVXPY Parameters in the problem; the order
+                      of the Parameters determines the order in which parameter
+                      values must be supplied in the forward pass. Must include
+                      every parameter involved in problem.
+          variables: A list of CVXPY Variables in the problem; the order of the
+                     Variables determines the order of the optimal variable
+                     values returned from the forward pass.
+          gp: Whether to parse the problem using DGP (True or False).
+          custom_method: A tuple of two custom methods for the forward and
+                      backward pass.
+        """
+        super(CvxpyLayer, self).__init__()
+    
+        if custom_method is None:
+            self._forward_numpy, self._backward_numpy = forward_numpy, backward_numpy
+        else:
+            self._forward_numpy, self._backward_numpy = custom_method
+    
+        self.gp = gp
+        if self.gp:
+            if not problem.is_dgp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+        else:
+            if not problem.is_dcp(dpp=True):
+                raise ValueError('Problem must be DPP.')
+    
+        if not set(problem.parameters()) == set(parameters):
+&gt;           raise ValueError("The layer's parameters must exactly match "
+                             "problem.parameters")
+E           ValueError: The layer's parameters must exactly match problem.parameters
+
+.venv/lib/python3.12/site-packages/cvxpylayers/torch/cvxpylayer.py:91: ValueError</failure></testcase><testcase classname="tests.test_core" name="test_upstream_audited_behavior" time="0.045" /></testsuite></testsuites>

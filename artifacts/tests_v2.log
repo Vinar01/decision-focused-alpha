@@ -1,0 +1,9 @@
+.........                                                                [100%]
+=============================== warnings summary ===============================
+tests/test_core.py::test_gradient_finite_difference
+tests/test_core.py::test_training_checkpoint_and_reproducibility
+  /Users/evi/Documents/ChatGPT/ICML thing/.venv/lib/python3.12/site-packages/diffcp/cone_program.py:442: UserWarning: Solved/Inaccurate.
+    warnings.warn("Solved/Inaccurate.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 2 warnings in 3.90s

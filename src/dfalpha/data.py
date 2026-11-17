@@ -28,11 +28,23 @@ class Samples:
     exit: pd.DatetimeIndex
     market_returns: np.ndarray
     returns_between_entries: np.ndarray
+    prior_entry_to_signal: np.ndarray
     names: list[str]
     assets: list[str]
 
     def subset(self, mask: np.ndarray) -> "Samples":
         return Samples(**{k: v if k in ("names", "assets") else v[mask] for k, v in vars(self).items()})
+
+    def save(self, path: Path) -> None:
+        np.savez_compressed(path, **{k: np.asarray(v) for k,v in vars(self).items()})
+
+    @classmethod
+    def load(cls, path: Path) -> "Samples":
+        with np.load(path, allow_pickle=False) as data:
+            values={k:data[k] for k in data.files}
+        for k in ("signal","entry","exit"): values[k]=pd.DatetimeIndex(values[k])
+        for k in ("names","assets"):values[k]=values[k].tolist()
+        return cls(**values)
 
 def load_panel(path: Path, tickers: list[str], market: str) -> Panel:
     manifest = json.loads((path / "manifest.json").read_text())
@@ -70,7 +82,7 @@ def prepare_samples(panel: Panel, features: dict[str, pd.DataFrame], cfg: dict) 
     labels = forward_labels(panel.close, h)
     adv = (panel.raw_close * panel.volume).rolling(20, min_periods=20).mean()
     names = list(features)
-    X, Y, A, B, C, E, signals, entries, exits, mr, dr = [], [], [], [], [], [], [], [], [], [], []
+    X, Y, A, B, C, E, signals, entries, exits, mr, dr, sd = [], [], [], [], [], [], [], [], [], [], [], []
     for t in range(max(cfg["feature_warmup"], window), len(panel.close) - h - 1, h):
         e = elig.iloc[t].to_numpy().copy()
         history = raw_r.iloc[t-window+1:t+1].to_numpy()
@@ -94,9 +106,10 @@ def prepare_samples(panel: Panel, features: dict[str, pd.DataFrame], cfg: dict) 
         signals.append(panel.close.index[t]); entries.append(panel.close.index[t+1]); exits.append(panel.close.index[t+1+h])
         mr.append(panel.market_close.iloc[t+1+h] / panel.market_close.iloc[t+1] - 1)
         dr.append(panel.close.iloc[t+1+h].to_numpy() / panel.close.iloc[t+1].to_numpy() - 1)
+        sd.append(panel.close.iloc[t].to_numpy() / panel.close.iloc[t-h+1].to_numpy() - 1)
     return Samples(np.asarray(X), np.asarray(Y), np.asarray(A), np.asarray(B), np.asarray(C), np.asarray(E),
                    pd.DatetimeIndex(signals), pd.DatetimeIndex(entries), pd.DatetimeIndex(exits), np.asarray(mr),
-                   np.asarray(dr), names, list(panel.close.columns))
+                   np.asarray(dr), np.asarray(sd), names, list(panel.close.columns))
 
 def split_masks(s: Samples, fold: dict) -> dict[str, np.ndarray]:
     # Strict label exit < following partition's start: purging plus >= one calendar boundary embargo.

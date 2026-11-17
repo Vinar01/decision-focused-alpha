@@ -15,6 +15,7 @@ def main() -> None:
     p.add_argument("--download", action="store_true")
     p.add_argument("--epochs", type=int, default=300)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--attempt", default="initial")
     args = p.parse_args()
     upstream = ROOT / "third_party/Diffble-card-SR"
     out = ROOT / "artifacts/reproduction"
@@ -24,10 +25,10 @@ def main() -> None:
         cmds.append(("download", ["src/data_generator.py", "--data", "euro50", "--start", "2016-01-01", "--end", "2025-12-31"]))
     else:
         for mode in ["historic", "pfl", "dfl"]:
-            cmds.append((f"{mode}_e{args.epochs}_s{args.seed}", ["src/main.py", "--mode", mode,
+            cmds.append((f"{mode}_e{args.epochs}_s{args.seed}_{args.attempt}", ["src/main.py", "--mode", mode,
                "--dataset", "euro50", "--cuda", "-1", "--selector", "oscar", "--k_list", "10",
                "--seed", str(args.seed), "--epochs", str(args.epochs), "--splits", "test",
-               "--save_dir", str(out / f"e{args.epochs}_s{args.seed}"), "--print_every", "100"]))
+               "--save_dir", str(out / f"e{args.epochs}_s{args.seed}_{args.attempt}"), "--print_every", "100"]))
     for name, cmd in cmds:
         meta_path = out / (name + ".json")
         if meta_path.exists():
