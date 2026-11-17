@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-focused-alpha"
+version = "0.1.0"
+description = "Auditable research extension of an ICML 2026 portfolio learning paper"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.4.1", "pandas==2.3.3", "scipy", "torch==2.5.1", "scikit-learn==1.8.0", "cvxpy==1.7.3", "cvxpylayers==0.1.9", "diffcp==1.1.8", "scs==3.2.8", "xgboost", "pyarrow", "matplotlib", "yfinance==1.2.2", "requests", "lxml", "joblib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "reportlab", "pypdf", "psutil"]
+
+[project.scripts]
+dfalpha = "dfalpha.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

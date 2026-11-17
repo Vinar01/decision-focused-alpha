@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite the original paper for OSCAR/DFL methodology; cite this repository separately for its audit and extension."
+title: "Decision-Focused Alpha Learning and Market-Neutral Portfolio Optimization"
+type: software
+version: 0.1.0
+license: MIT
+abstract: "Independent research extension of Jeon et al., ICML 2026. This project is not itself an ICML publication."
+references:
+  - type: conference-paper
+    title: "Decision-focused Sparse Tangent Portfolio Optimization"
+    authors:
+      - family-names: Jeon
+        given-names: Haeun
+      - family-names: Choi
+        given-names: Seunghoon
+      - family-names: Bae
+        given-names: Hyunglip
+      - family-names: Lee
+        given-names: Yongjae
+      - family-names: Kim
+        given-names: Woo Chang
+    year: 2026
+    url: "https://proceedings.mlr.press/v306/jeon26a.html"
