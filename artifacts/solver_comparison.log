@@ -1,0 +1,3 @@
+/Users/evi/Documents/ChatGPT/ICML thing/.venv/lib/python3.12/site-packages/diffcp/cone_program.py:442: UserWarning: Solved/Inaccurate.
+  warnings.warn("Solved/Inaccurate.")
+[('SCS', 0.3555838749743998, 7.004276613114917e-08), ('Clarabel', 0.006971375027205795, 6.54283839159964e-07)]

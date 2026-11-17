@@ -144,3 +144,27 @@ def test_upstream_audited_behavior():
     mu=torch.tensor([.1,.2,.3,.4,.5],dtype=torch.double)
     w,_=DiffbleOSCAR(5,2)(mu,torch.eye(5,dtype=torch.double)*.01)
     assert int((w.abs()>1e-5).sum())>2
+
+def test_corporate_action_return_convention():
+    # A 2:1 split is not a -50% total return. Use adjusted price consistently.
+    dates=pd.bdate_range("2020-01-01",periods=5)
+    raw=pd.DataFrame({"A":[100,100,50,51,52]},index=dates)
+    adjusted=pd.DataFrame({"A":[50,50,50,51,52]},index=dates)
+    assert forward_labels(adjusted,1).iloc[0,0]==0
+    assert forward_labels(raw,1).iloc[0,0]==-.5
+
+def test_drawdown_initial_loss_and_cost_formula(cfg):
+    trace=pd.DataFrame(dict(net_return=[-.1,0.],gross_return=[-.1,0.],market_return=[-.02,.01],
+          turnover=[0,0],gross_exposure=[1,1],net_exposure=[0,0],beta_exposure=[0,0],total_cost=[0,0],trades=[0,0],active_positions=[2,2]))
+    assert metrics(trace,52)["max_drawdown"]==pytest.approx(.1)
+    turnover,trading,borrow,finance=costs(np.array([.5,-.5]),np.zeros(2),365,cfg)
+    assert trading==pytest.approx(.001)
+    assert borrow==pytest.approx(.005)
+    assert finance==pytest.approx(.0025)
+
+def test_same_problem_training_inference_solver_agreement(cfg):
+    seed_all(221);rng=np.random.default_rng(221);n=8
+    o=NeutralOptimizer(n,cfg);a=np.eye(n)*.03;mu=rng.normal(0,.003,n);prev=np.zeros(n);cap=np.ones(n)*.05;beta=rng.normal(1,.2,n)
+    values=[mu,a,prev,cap,beta]
+    w=o.differentiable(*[torch.tensor(v,dtype=torch.double) for v in values]).detach().numpy()
+    np.testing.assert_allclose(w,o.solve(*values),atol=2e-6)

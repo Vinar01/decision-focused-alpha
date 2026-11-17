@@ -37,17 +37,19 @@ def backtest(s,pred: np.ndarray,cfg: dict, hard_k: int | None=None, quantile: bo
         if not np.isfinite(s.y[t,held]).all():raise ValueError("Missing held asset mark")
         r=np.nan_to_num(s.y[t]); days=(s.exit[t]-s.entry[t]).days
         turnover,trading,borrow,finance=costs(w,prev_execution,days,cfg)
-        terminal=0.
+        terminal=0.;terminal_turnover=0.
         if t==len(pred)-1:
-            terminal=float(np.abs(w*(1+r)).sum())*cfg["cost_bps"]*1e-4
+            terminal_turnover=float(np.abs(w*(1+r)).sum())
+            terminal=terminal_turnover*cfg["cost_bps"]*1e-4
         total=trading+borrow+finance+terminal
         gross=float(w@r); net=gross-total
         rows.append(dict(signal_time=s.signal[t],entry_time=s.entry[t],exit_time=s.exit[t],
-                         info_cutoff=s.signal[t],gross_return=gross,net_return=net,turnover=turnover,
+                         info_cutoff=s.signal[t],gross_return=gross,net_return=net,turnover=turnover+terminal_turnover,
+                         entry_turnover=turnover,terminal_turnover=terminal_turnover,
                          trading_cost=trading,borrow_cost=borrow,financing_cost=finance,terminal_cost=terminal,total_cost=total,
                          gross_exposure=np.abs(w).sum(),net_exposure=w.sum(),beta_exposure=s.beta[t]@w,
                          exante_annual_vol=np.linalg.norm(s.factor[t]@w)*np.sqrt(252/cfg["rebalance_sessions"]),
-                         market_return=s.market_returns[t],trades=int((np.abs(w-prev_execution)>1e-6).sum()),
+                         market_return=s.market_returns[t],trades=int((np.abs(w-prev_execution)>1e-6).sum())+(int((np.abs(w)>1e-6).sum()) if t==len(pred)-1 else 0),
                          active_positions=int((np.abs(w)>1e-6).sum())))
         for j,asset in enumerate(s.assets):
             holdings.append(dict(signal_time=s.signal[t],entry_time=s.entry[t],exit_time=s.exit[t],asset=asset,

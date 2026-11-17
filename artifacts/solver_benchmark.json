@@ -1,0 +1,19 @@
+{
+  "data": "synthetic independent diagonal covariance",
+  "results": [
+    {
+      "solver": "SCS",
+      "seconds": 0.34562516602454707,
+      "max_error_vs_direct": 7.004276613114917e-08,
+      "finite_grad": true,
+      "gradnorm": 245.12388503200984
+    },
+    {
+      "solver": "Clarabel",
+      "seconds": 0.006886625022161752,
+      "max_error_vs_direct": 6.54283839159964e-07,
+      "finite_grad": true,
+      "gradnorm": 140.76178505710033
+    }
+  ]
+}

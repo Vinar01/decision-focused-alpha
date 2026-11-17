@@ -1,5 +1,6 @@
 {
-  "name": "limited_equity_v1",
+  "name": "limited_equity_v2",
+  "differentiable_solver": "Clarabel",
   "dataset": "us_liquid_fixed_v1",
   "start": "2013-01-01",
   "end": "2026-01-01",

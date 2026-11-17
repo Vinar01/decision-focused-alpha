@@ -10,8 +10,6 @@ curl_cffi==0.17.0
 cvxpy==1.7.3
 cvxpylayers==0.1.9
 cycler==0.12.1
-# Editable Git install with no remote (decision-focused-alpha==0.1.0)
--e /Users/evi/Documents/ChatGPT/ICML thing
 diffcp==1.1.8
 filelock==4.2.11
 finance-datareader==0.9.110

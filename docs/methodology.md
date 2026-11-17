@@ -20,7 +20,7 @@ subject to 1'w=0, ||w||_1<=1, |w_i|<=cap_i, ||Aw||<=.12*sqrt(h/252), and |beta'w
 
 Optional sector bounds accept an externally supplied historical exposure matrix; only synthetic tests exercise this interface. Empirical runs constrain beta but dollar neutrality is not synonymous with beta neutrality; the .1 band permits beta and realized beta can drift. Measure both. No capacity claim follows from the simple ADV cap.
 
-`NeutralOptimizer.differentiable` uses CVXPYlayers/diffcp/SCS with eps=1e-7 and max_iters=20000. Inference solves the identical convex program with Clarabel and 1e-9 tolerances. Tests compare small analytic solutions and central finite differences; some conic solves warn `Solved/Inaccurate` even when checks pass. Such warnings are retained. Feasibility checks reject material violations; gradients are required finite. The problem is only almost-everywhere differentiable; kinks/active-set changes can invalidate finite differences.
+`NeutralOptimizer.differentiable` uses CVXPYlayers/diffcp/Clarabel with 1e-9 tolerances and max_iter=300. Inference solves the identical convex program with direct Clarabel and 1e-9 tolerances. The initial stopped SCS attempt used eps=1e-7 and max_iters=20000 and emitted `Solved/Inaccurate`; its artifacts remain. Tests compare small analytic solutions and central finite differences. Feasibility checks reject material violations; gradients are required finite. The problem is only almost-everywhere differentiable; kinks/active-set changes can invalidate finite differences. The partial SCS versus Clarabel validation outcomes differ materially, so optimizer-sensitivity remains a limitation, not a claim that solver choice is economically irrelevant.
 
 ## Training loss
 

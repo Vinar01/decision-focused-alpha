@@ -29,7 +29,10 @@ class NeutralOptimizer:
 
     def differentiable(self, mu: torch.Tensor, a: torch.Tensor, prev: torch.Tensor, caps: torch.Tensor, beta: torch.Tensor) -> torch.Tensor:
         args=[mu,a,prev,caps,beta]
-        w, = self.layer(*[args[i] for i in self.active], solver_args={"eps":1e-7, "max_iters":20000})
+        solver_args=({"solve_method":"Clarabel","tol_gap_abs":1e-9,"tol_feas":1e-9,"tol_gap_rel":1e-9,"max_iter":300}
+                     if self.cfg.get("differentiable_solver","Clarabel")=="Clarabel"
+                     else {"eps":1e-7,"max_iters":20000})
+        w, = self.layer(*[args[i] for i in self.active], solver_args=solver_args)
         return w
 
     def solve(self, mu: np.ndarray, a: np.ndarray, prev: np.ndarray, caps: np.ndarray, beta: np.ndarray, hard_k: int | None = None) -> np.ndarray:

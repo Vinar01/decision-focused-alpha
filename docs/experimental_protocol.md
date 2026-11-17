@@ -1,5 +1,7 @@
 # Frozen extension protocol
 
+Numerical amendment before any test evaluation: `limited_equity_v2` uses Clarabel through diffcp instead of SCS after a controlled solver benchmark and rerun gradient tests. The stopped `limited_equity_v1` SCS validation attempt is retained. No other scientific setting changed. See `docs/failure_log.md`.
+
 CPU training budget specified before extension evaluation: each of 12 epochs takes one seeded, contiguous 32-date block from the training partition, resetting portfolio state at block start. This is 384 gradient updates per candidate, not 12 full dataset passes. PFL and DFL receive identical blocks and initializations. State gradients are truncated between decisions. Model checkpoints and per-epoch loss/gradient records are saved. All dates within a block remain chronological.
 
 Freeze `configs/study.json` before performance evaluation. Dataset: a deliberately fixed, manually chosen set of liquid US equities across technology, finance, energy, healthcare, consumption and industrials. Selection is made in 2026, so this is explicitly survivor/selection biased and NOT historical index membership. SPY is a risk/market proxy, never a tradable member of the stock panel. No fundamentals or current sector classifications are used as historical facts.
