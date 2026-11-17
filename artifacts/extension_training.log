@@ -1,0 +1,15 @@
+Prepared /Users/evi/Documents/ChatGPT/ICML thing/data/processed/limited_equity_v1 603 decisions 36 assets
+f2020 equal_signal validation Sharpe nan
+f2020 ic_signal validation Sharpe -2.3619
+f2020 ridge_1.0 validation Sharpe 0.2845
+f2020 ridge_100.0 validation Sharpe -0.0019
+f2020 ridge_10000.0 validation Sharpe -0.4128
+f2020 xgboost_2 validation Sharpe -0.0637
+f2020 xgboost_3 validation Sharpe -1.0485
+f2020 xgboost_4 validation Sharpe -1.1425
+f2020 mlp_a0.0_s16 validation Sharpe -0.6214
+f2020 mlp_a0.0_s37 validation Sharpe -1.3524
+f2020 mlp_a0.0_s47 validation Sharpe -1.2113
+/Users/evi/Documents/ChatGPT/ICML thing/.venv/lib/python3.12/site-packages/diffcp/cone_program.py:442: UserWarning: Solved/Inaccurate.
+  warnings.warn("Solved/Inaccurate.")
+f2020 mlp_a0.5_s16 validation Sharpe 1.3547

@@ -1,0 +1,136 @@
+{
+  "version": "d6ea05c039b2c2c71509b186037b00db3e95d7460bc6757058fe1a4c3be375ec",
+  "raw_manifest_sha256": "acb1fc063e5847fdd86158c16b18484bc26486b283c5583270d47305cbc33547",
+  "config": {
+    "name": "limited_equity_v2",
+    "differentiable_solver": "Clarabel",
+    "dataset": "us_liquid_fixed_v1",
+    "start": "2013-01-01",
+    "end": "2026-01-01",
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "IBM",
+      "CSCO",
+      "ORCL",
+      "INTC",
+      "JPM",
+      "BAC",
+      "GS",
+      "WFC",
+      "AXP",
+      "USB",
+      "XOM",
+      "CVX",
+      "COP",
+      "SLB",
+      "OXY",
+      "EOG",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "ABT",
+      "AMGN",
+      "BMY",
+      "WMT",
+      "COST",
+      "TGT",
+      "KO",
+      "PEP",
+      "PG",
+      "CAT",
+      "DE",
+      "HON",
+      "UPS",
+      "FDX",
+      "LMT"
+    ],
+    "market": "SPY",
+    "folds": [
+      {
+        "id": "f2020",
+        "train_end": "2018-12-31",
+        "val_start": "2019-01-01",
+        "val_end": "2019-12-31",
+        "test_start": "2020-01-01",
+        "test_end": "2022-12-31"
+      },
+      {
+        "id": "f2023",
+        "train_end": "2021-12-31",
+        "val_start": "2022-01-01",
+        "val_end": "2022-12-31",
+        "test_start": "2023-01-01",
+        "test_end": "2025-12-31"
+      }
+    ],
+    "feature_warmup": 252,
+    "risk_window": 60,
+    "rebalance_sessions": 5,
+    "seeds": [
+      16,
+      37,
+      47
+    ],
+    "alphas": [
+      0.0,
+      0.5,
+      0.9,
+      1.0
+    ],
+    "epochs": 12,
+    "training_block": 32,
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "ridge_grid": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "xgb_grid": [
+      2,
+      3,
+      4
+    ],
+    "return_scale": 0.02,
+    "risk_aversion": 5.0,
+    "turnover_penalty": 0.001,
+    "gross_limit": 1.0,
+    "position_limit": 0.05,
+    "annual_vol_limit": 0.12,
+    "beta_limit": 0.1,
+    "sector_limit": null,
+    "min_dollar_volume": 10000000.0,
+    "participation_limit": 0.01,
+    "capital": 1000000.0,
+    "cost_bps": 10.0,
+    "borrow_bps_annual": 100.0,
+    "financing_bps_annual": 50.0,
+    "cost_scenarios_bps": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "bootstrap_reps": 1000,
+    "bootstrap_block": 8,
+    "primary": "paired seed-ensemble DFL minus PFL annualized net Sharpe, fold by fold",
+    "status": "prespecified exploratory retrospective limited-data protocol"
+  },
+  "samples": 603,
+  "assets": 36,
+  "features": 30,
+  "first_signal": "2014-01-02 00:00:00",
+  "last_exit": "2025-12-30 00:00:00",
+  "checksums": {
+    "registry.json": "4f8888f8558ead07bfe0413d1484ce35c117e0eb3609e56d9fc41fc25e5ca3c2",
+    "samples.npz": "bb5daf735738ccab5027a4e4a973211e5f0dcf90c7390412521e6e8a721ecc8c",
+    "features.parquet": "d04e17b429c63998e25fcf7a7a9fe3312d5c66f73f6e193f98c6e7dd868f7924",
+    "raw_feature_coverage.csv": "3f6ff174ce8998ea480528fd3725b7f6d8905e30293d139e6b63a980f698d134"
+  }
+}

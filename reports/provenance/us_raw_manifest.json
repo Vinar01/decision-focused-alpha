@@ -1,0 +1,730 @@
+{
+  "dataset": "us_liquid_fixed_v1",
+  "download_utc": "2026-11-17T18:19:34.076022+00:00",
+  "source": "Yahoo Finance via yfinance",
+  "yfinance": "1.2.2",
+  "config": {
+    "name": "limited_equity_v1",
+    "dataset": "us_liquid_fixed_v1",
+    "start": "2013-01-01",
+    "end": "2026-01-01",
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "IBM",
+      "CSCO",
+      "ORCL",
+      "INTC",
+      "JPM",
+      "BAC",
+      "GS",
+      "WFC",
+      "AXP",
+      "USB",
+      "XOM",
+      "CVX",
+      "COP",
+      "SLB",
+      "OXY",
+      "EOG",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "ABT",
+      "AMGN",
+      "BMY",
+      "WMT",
+      "COST",
+      "TGT",
+      "KO",
+      "PEP",
+      "PG",
+      "CAT",
+      "DE",
+      "HON",
+      "UPS",
+      "FDX",
+      "LMT"
+    ],
+    "market": "SPY",
+    "folds": [
+      {
+        "id": "f2020",
+        "train_end": "2018-12-31",
+        "val_start": "2019-01-01",
+        "val_end": "2019-12-31",
+        "test_start": "2020-01-01",
+        "test_end": "2022-12-31"
+      },
+      {
+        "id": "f2023",
+        "train_end": "2021-12-31",
+        "val_start": "2022-01-01",
+        "val_end": "2022-12-31",
+        "test_start": "2023-01-01",
+        "test_end": "2025-12-31"
+      }
+    ],
+    "feature_warmup": 252,
+    "risk_window": 60,
+    "rebalance_sessions": 5,
+    "seeds": [
+      16,
+      37,
+      47
+    ],
+    "alphas": [
+      0.0,
+      0.5,
+      0.9,
+      1.0
+    ],
+    "epochs": 12,
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "ridge_grid": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "xgb_grid": [
+      2,
+      3,
+      4
+    ],
+    "return_scale": 0.02,
+    "risk_aversion": 5.0,
+    "turnover_penalty": 0.001,
+    "gross_limit": 1.0,
+    "position_limit": 0.05,
+    "annual_vol_limit": 0.12,
+    "beta_limit": 0.1,
+    "sector_limit": null,
+    "min_dollar_volume": 10000000.0,
+    "participation_limit": 0.01,
+    "capital": 1000000.0,
+    "cost_bps": 10.0,
+    "borrow_bps_annual": 100.0,
+    "financing_bps_annual": 50.0,
+    "cost_scenarios_bps": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "bootstrap_reps": 1000,
+    "bootstrap_block": 8,
+    "primary": "paired seed-ensemble DFL minus PFL annualized net Sharpe, fold by fold",
+    "status": "prespecified exploratory retrospective limited-data protocol"
+  },
+  "status": {
+    "AAPL": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "MSFT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "IBM": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "CSCO": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "ORCL": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "INTC": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "JPM": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "BAC": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "GS": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "WFC": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "AXP": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "USB": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "XOM": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "CVX": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "COP": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "SLB": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "OXY": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "EOG": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "JNJ": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "PFE": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "MRK": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "ABT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "AMGN": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "BMY": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "WMT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "COST": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "TGT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "KO": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "PEP": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "PG": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "CAT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "DE": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "HON": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "UPS": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "FDX": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "LMT": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0
+      }
+    },
+    "SPY": {
+      "rows": 3270,
+      "start": "2013-01-02",
+      "end": "2025-12-31",
+      "missing": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0,
+        "Adj Close": 0,
+        "Volume": 0,
+        "Dividends": 0,
+        "Stock Splits": 0,
+        "Capital Gains": 0
+      }
+    }
+  },
+  "limitations": [
+    "fixed survivor-selected universe",
+    "no historical constituents",
+    "no complete delisting database",
+    "revised adjustments",
+    "no borrow availability"
+  ],
+  "checksums": {
+    "AAPL.csv": "3085ca86f4cb4c9544b135d49f50c41019bde3a86b9aaf1b4e02aa67c68c5b5f",
+    "ABT.csv": "840b4c54f40ef158450b8194449b359c4e13ae18ee716ce89a935ae4e138a0a1",
+    "AMGN.csv": "dc658d9f15a687d93e6b9053c80406f61ef8f8170e9a8f9de937a5054dc5eaed",
+    "AXP.csv": "72324612a6adcfea88d3379d2d3a322190ab27fd1551fa4f769a74f491ab8bc7",
+    "BAC.csv": "6745df1f809eca1d1ad0276df1a2dea344482fab102f3975605d3dbd7ba1aa37",
+    "BMY.csv": "f3e96d1253c6aab5090abfac0fb49366ae4f1fa9da2184f45b175241f8dc4d09",
+    "CAT.csv": "c3abc68be167b2e6e9b0cc9e81a2a1d50a39b116367267dca2f704a014357d4d",
+    "COP.csv": "03cb0b8ad266a18d383c96a32f4fb6dc21eb5af5a192d3eb61b16a5aaa8386f0",
+    "COST.csv": "bd91b1d58a68e9f887d015581adc6707b0aa32ca3f885341e5789878560b76b1",
+    "CSCO.csv": "95d651db8b79f472b7716cc376455e09d08c7dc875a5c5865cf0e370b4a4c463",
+    "CVX.csv": "5c555ec9f9e44391981d754ac55cef8602dada1dfc8331886033d978c1b68fcd",
+    "DE.csv": "a5387523c81b640ef655dcdd751abe3daaa4f9d182755e4912a96823afb790b2",
+    "EOG.csv": "29630618cf834e7379733f8c54d13b1244fcdf413776606c9ab2e5fe723972a0",
+    "FDX.csv": "8ab368b64a4377c5b9973697eda96db69a6c445ee14d4963314302fc23bd0db6",
+    "GS.csv": "a71038caf88cb8dd5ea56e92ec32f81f31426b573d60c56ca2918ed212e2956a",
+    "HON.csv": "a527de241bcb5ade78d3c7f544d8aa7b5c0f9a4ff17c4cad5b74096e24e8b5db",
+    "IBM.csv": "44e24b083e20f9093e265d8002b1ebd7f5e87f22bd47de17571486ce0067b0ee",
+    "INTC.csv": "73191cfee18f285d6982fa6c13386fadba929bb08e59824f9969e3705e554635",
+    "JNJ.csv": "4d3900d62d87312bc0a0ca93a347c06b9eebdf29f554ef654dde67c174c4e805",
+    "JPM.csv": "14f9a0d2337c377b738e5df0f3db4eb6e71119debb44cc2bf229e1b3ec73a04b",
+    "KO.csv": "fda43c06f45a8a81d46bff07a0525351be79a6a3dc278eff69f174e01f96e377",
+    "LMT.csv": "d98ad256c8279d0b273f11d7eecc7dc98e410a8a5c6a2f0e1c2d0f7f3240ee33",
+    "MRK.csv": "02b19b19136eb740cd5a18f89fe6d60efe7966d0b85f5e7ecec41f58c7eef34e",
+    "MSFT.csv": "30ee4e77313c7d0005149aede6999e7d513cce38319e6a6a98ab25dae352c565",
+    "ORCL.csv": "fc76da1c7a38bbc7bd9c0738373107d1e6095ecf564f5e5b390afb136cc0ff1d",
+    "OXY.csv": "f41d1732dbad27220f4bb497a1e6fb70fd40bdeb4ce033b6bca82e05876a1262",
+    "PEP.csv": "ea446363d80998063106af1f1a7e1aa50346cb36b83757355c03b70aaf362a0f",
+    "PFE.csv": "716e341ddc816bd879e188ccdaeab4d74e1c8dcc4de8735500aa4d1fc4c29f43",
+    "PG.csv": "e2f8e687ecbaca61c1d79ca7d97480cdb8ba09ab43405a6a197c0276d09f41f8",
+    "SLB.csv": "4c348daf19d14db62920938a7fc2dad2cec90ac40e9bdb100930afe2365909a7",
+    "SPY.csv": "e15f4dad5be68fcc3dd375496649447c7789026c52e0f48156349690b7d3b203",
+    "TGT.csv": "09e3be91e3e7e2218aac5f3d05c5f8e134450ba5072b815f0e65b2e75cb43be5",
+    "UPS.csv": "970950dd9e72b4494bcad309eb6f821a7c0ebe6476bc9b883d67895c2a6cb8aa",
+    "USB.csv": "99cd97bb1ba7e94749cae03ff04549752cf09dd4d09a7841f375b0a3bb64e4cd",
+    "WFC.csv": "c35d6fe4619171f946c0e1873b53958417d73b360a0db5e69bf7a373428d1057",
+    "WMT.csv": "f27c4ba3623fc108f174b5d5eb609abfd8326a7d5b00680ab8b103040613ed7f",
+    "XOM.csv": "64c3662a352fd2ba38d4efc962cc755118d6b20315d9c6f3decef2c98c21ef6e",
+    "panel.parquet": "a674c22e8d73599732061f4bfd3b7a331169544e24027264cc5e013e521ff130"
+  }
+}

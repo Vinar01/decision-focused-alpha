@@ -1,0 +1,111 @@
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+AAPL {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+MSFT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+IBM {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+CSCO {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+ORCL {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+INTC {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+JPM {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+BAC {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+GS {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+WFC {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+AXP {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+USB {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+XOM {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+CVX {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+COP {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+SLB {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+OXY {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+EOG {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+JNJ {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+PFE {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+MRK {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+ABT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+AMGN {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+BMY {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+WMT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+COST {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+TGT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+KO {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+PEP {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+PG {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+CAT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+DE {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+HON {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+UPS {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+FDX {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+LMT {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0}}
+/Users/evi/Documents/ChatGPT/ICML thing/scripts/download_data.py:35: DeprecationWarning: 'raise_errors' deprecated, do: yf.config.debug.hide_exceptions = False
+  df = yf.Ticker(ticker).history(start=cfg["start"], end=cfg["end"],
+SPY {'rows': 3270, 'start': '2013-01-02', 'end': '2025-12-31', 'missing': {'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Adj Close': 0, 'Volume': 0, 'Dividends': 0, 'Stock Splits': 0, 'Capital Gains': 0}}

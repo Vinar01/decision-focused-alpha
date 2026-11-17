@@ -21,7 +21,9 @@ def backtest(s,pred: np.ndarray,cfg: dict, hard_k: int | None=None, quantile: bo
         if t and s.entry[t]!=s.exit[t-1]: raise ValueError("Noncontiguous holding periods; explicit liquidation required")
         prev_signal=drift(previous,s.prior_entry_to_signal[t],entry_cost) if t else previous.copy()
         # Optimizer inputs contain only signal-day information. Execution drift is used solely for accounting.
-        if quantile:
+        if quantile and (s.eligible[t].sum()<2 or np.ptp(pred[t,s.eligible[t]])<1e-12):
+            w=np.zeros_like(previous)
+        elif quantile:
             idx=np.flatnonzero(s.eligible[t]); q=max(1,len(idx)//5); order=idx[np.argsort(pred[t,idx],kind="stable")]
             w=np.zeros_like(previous);w[order[-q:]]=.5/q;w[order[:q]]=-.5/q
             scale=min(1.,np.min(s.caps[t,np.abs(w)>0]/np.abs(w[np.abs(w)>0])),

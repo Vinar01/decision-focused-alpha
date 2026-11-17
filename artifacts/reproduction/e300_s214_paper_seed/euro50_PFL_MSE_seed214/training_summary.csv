@@ -1,0 +1,2 @@
+dataset,method,loss,seed,epochs,batchsize,window_size,activation,dropout,lr,weight_decay,data_suffix,train_mse,test_mse,exp_name
+euro50,PFL,MSE,214,300,32,100,tanh,0.1,0.001,0.0001,160101_251231,0.5476977825164795,1.1188730001449585,euro50_PFL_MSE_seed214

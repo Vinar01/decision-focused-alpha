@@ -1,0 +1,193 @@
+{
+  "data": "SYNTHETIC ENGINEERING ONLY",
+  "config": {
+    "name": "limited_equity_v2",
+    "differentiable_solver": "Clarabel",
+    "dataset": "us_liquid_fixed_v1",
+    "start": "2013-01-01",
+    "end": "2026-01-01",
+    "tickers": [
+      "AAPL",
+      "MSFT",
+      "IBM",
+      "CSCO",
+      "ORCL",
+      "INTC",
+      "JPM",
+      "BAC",
+      "GS",
+      "WFC",
+      "AXP",
+      "USB",
+      "XOM",
+      "CVX",
+      "COP",
+      "SLB",
+      "OXY",
+      "EOG",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "ABT",
+      "AMGN",
+      "BMY",
+      "WMT",
+      "COST",
+      "TGT",
+      "KO",
+      "PEP",
+      "PG",
+      "CAT",
+      "DE",
+      "HON",
+      "UPS",
+      "FDX",
+      "LMT"
+    ],
+    "market": "SPY",
+    "folds": [
+      {
+        "id": "f2020",
+        "train_end": "2018-12-31",
+        "val_start": "2019-01-01",
+        "val_end": "2019-12-31",
+        "test_start": "2020-01-01",
+        "test_end": "2022-12-31"
+      },
+      {
+        "id": "f2023",
+        "train_end": "2021-12-31",
+        "val_start": "2022-01-01",
+        "val_end": "2022-12-31",
+        "test_start": "2023-01-01",
+        "test_end": "2025-12-31"
+      }
+    ],
+    "feature_warmup": 252,
+    "risk_window": 60,
+    "rebalance_sessions": 5,
+    "seeds": [
+      16,
+      37,
+      47
+    ],
+    "alphas": [
+      0.0,
+      0.5,
+      0.9,
+      1.0
+    ],
+    "epochs": 12,
+    "training_block": 32,
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "ridge_grid": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "xgb_grid": [
+      2,
+      3,
+      4
+    ],
+    "return_scale": 0.02,
+    "risk_aversion": 1.0,
+    "turnover_penalty": 0.0,
+    "gross_limit": 10.0,
+    "position_limit": 0.05,
+    "annual_vol_limit": 10.0,
+    "beta_limit": null,
+    "sector_limit": null,
+    "min_dollar_volume": 10000000.0,
+    "participation_limit": 0.01,
+    "capital": 1000000.0,
+    "cost_bps": 10.0,
+    "borrow_bps_annual": 100.0,
+    "financing_bps_annual": 50.0,
+    "cost_scenarios_bps": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "bootstrap_reps": 1000,
+    "bootstrap_block": 8,
+    "primary": "paired seed-ensemble DFL minus PFL annualized net Sharpe, fold by fold",
+    "status": "prespecified exploratory retrospective limited-data protocol"
+  },
+  "mu": [
+    0.1,
+    0.2,
+    -0.1,
+    -0.2
+  ],
+  "weights": [
+    0.0499999999953994,
+    0.10000000009730275,
+    -0.04999999999539935,
+    -0.1000000000973028
+  ],
+  "analytic_weights": [
+    0.04999999900000002,
+    0.09999999800000003,
+    -0.04999999900000002,
+    -0.09999999800000003
+  ],
+  "gradient": [
+    -0.7500000051757052,
+    -0.24999998819736496,
+    0.24999999683796545,
+    0.7499999992826069
+  ],
+  "finite_difference": [
+    -0.7499999849896327,
+    -0.24999999499480952,
+    0.24999999499564218,
+    0.7499999849898061
+  ],
+  "finite_difference_epsilon": 0.0001,
+  "max_gradient_error": 2.018607248022164e-08,
+  "net_exposure": 0.0,
+  "gross_exposure": 0.3000000001854043,
+  "environment": {
+    "utc": "2026-11-17T18:39:50.263388+00:00",
+    "python": "3.12.14",
+    "platform": "macOS-15.4.1-arm64-arm-64bit",
+    "git_commit": "3aad1b10d42782aba9d9fe15e6369d2d799e140c",
+    "git_dirty": true,
+    "source_hashes": {
+      "src/dfalpha/__init__.py": "63ceb7a6e2ad5f2f9c5ccd671c09df8ac98011b68c34c52bf466cf8268c76585",
+      "src/dfalpha/backtesting.py": "f1e93dea42eba9a30203e70ac4aa58ed9a1189f89685d907b8bebde2c59e8a1c",
+      "src/dfalpha/cli.py": "0ca055f66803461cbc5ec1a19dc2e8f546eb00ff66eb30084eab59e0e5f6c39e",
+      "src/dfalpha/data.py": "c6438b03de33cc0289b001726d0e2e2d0106cc3b584d645a353ea56eeb8afad3",
+      "src/dfalpha/evaluation.py": "293f894b32b5b8d2659126c1a305a01c01dc024d8fbf8d889f79cddf0c730944",
+      "src/dfalpha/experiments.py": "263cdee77a8ceac1fe2e940989552a92b2993f66449ca0e799ada04cdeccccc5",
+      "src/dfalpha/features.py": "304fa64620f22df9612cac0a14a0d570c31c1b210d3eaaa379c18e30c6d54da7",
+      "src/dfalpha/models.py": "5948e13baafe6b34aabdeebd912bdf265bfb5a644af67069ebb304c835583de9",
+      "src/dfalpha/optimization.py": "982c26c93004c063aae1c665c3d8c0b6a949d6372f8fd78b309c70edc0ef383b",
+      "src/dfalpha/reporting.py": "acb7e493bd832b56b45e8d38268428381bb6ab240b691424275ba50e3b87d820",
+      "src/dfalpha/utils.py": "3cd62a969509d1397704caaa0b3735bff3a40baf1daa9c47d524d9f0cbb3ac10",
+      "scripts/audit_numerics.py": "c2cef7eac080feea0f58a90c33cca83cbda25aea6f4d2468d45f4bccc2849aeb",
+      "scripts/benchmark_solver.py": "688bce5525e0aa1353c20b59f1ba4bf8a64367d4f3f3820f1496d383ba95bd61",
+      "scripts/download_data.py": "f69106706b333ad021460484a1f87841c2af4b2092709f3b5945281c4c6d4396",
+      "scripts/reproduce.py": "7edc2dbc299b02140492edea49f8f7ef25ed3b8592cf943ae86f1cfff11a9f97",
+      "scripts/smoke.py": "9daa825f7e52bfe0ed824b706f9ec3257106cab9c6d636f0c535bb9a4cf65a38"
+    },
+    "packages": {
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "torch": "2.5.1",
+      "cvxpy": "1.7.3",
+      "cvxpylayers": "0.1.9",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "scs": "3.2.8"
+    }
+  }
+}

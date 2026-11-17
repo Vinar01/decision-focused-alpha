@@ -1,0 +1,37 @@
+{
+  "dropped": [
+    "trend_consistency"
+  ],
+  "kept": [
+    "mom_21",
+    "mom_63",
+    "mom_126",
+    "mom_252",
+    "mom_skip",
+    "mom_risk",
+    "rev_1",
+    "rev_5",
+    "rev_scaled",
+    "level_deviation",
+    "vol_21",
+    "vol_63",
+    "downside_vol",
+    "vol_change",
+    "skew_63",
+    "tail_max",
+    "rel_volume",
+    "volume_surprise",
+    "amihud",
+    "dollar_volume",
+    "signed_volume",
+    "price_volume_corr",
+    "beta_63",
+    "market_corr",
+    "residual_mom",
+    "residual_rev",
+    "idio_vol",
+    "high_distance",
+    "drawdown_63"
+  ],
+  "selection_period": "training only"
+}

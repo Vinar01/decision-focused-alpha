@@ -1,0 +1,53 @@
+{
+  "dataset": "euro50",
+  "method": "HIST",
+  "selector": "oscar",
+  "k_percent": 10,
+  "actual_k": 5,
+  "alpha": 0.0,
+  "epochs": 0,
+  "batchsize": 0,
+  "seed": 0,
+  "window_size": 100,
+  "cov_mode": "rolling",
+  "cov_shrinkage": 0.1,
+  "cov_eps": 0.0001,
+  "cov_max_tries": 8,
+  "sdr_solver": "",
+  "sdr_eps": "",
+  "sdr_max_iters": "",
+  "sdr_stride": 1,
+  "hist_mu": "normalized",
+  "test_avg_dfl_loss": -0.0026579650686359077,
+  "test_avg_decision_loss": -0.0026579650686359077,
+  "test_raw_sr": 0.0999141901811791,
+  "test_raw_mean": 0.0026579650686359077,
+  "test_raw_mdd": 0.31463915908050966,
+  "test_avg_pfl_loss": NaN,
+  "test_avg_step_sr_raw": 0.0015191745205161919,
+  "exp_name": "euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0",
+  "dropout": 0.1,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "hidden_dims": [
+    256,
+    128
+  ],
+  "activation": "tanh",
+  "topk_alpha": 5.0,
+  "topk_iters": 32,
+  "data_suffix": "160101_251231",
+  "train_ratio": 0.8,
+  "mdd_invalid_policy": "nan",
+  "splits": [
+    "test"
+  ],
+  "cuda": -1,
+  "paths": {
+    "summary_metrics_csv": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0/summary_metrics.csv",
+    "test_trace_csv": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0/test_trace.csv",
+    "test_trace_json": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0/test_trace.json",
+    "vectors_pt": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0/last_vectors.pt",
+    "vectors_csv": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0/last_vectors.csv"
+  }
+}

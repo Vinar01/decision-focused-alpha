@@ -1,0 +1,19 @@
+{
+  "source_metrics_sha256": "f011dadec981953bf22045574436b2d7f1964dcd6331609d8050156891d6c674",
+  "primary_sha256": "0086e1194c401751fd1ddcac7c291483b47ec4da870233f5fc7cdbd44d736094",
+  "reproduction_summary_sha256": "025b9628ce1f6895997aabd2d3bdb5b769f1634b608db40bc472e5621547c9a4",
+  "reproduction_runs_sha256": "ef1047af67871d8c50682f196d3f5cf633810f87ab806a2257facd4143b9b57e",
+  "report_pdf_sha256": "5287c301b062cc2ee8caecd09d0eb355103b5ad1d5706f2450b779d05bd3d862",
+  "figures": {
+    "cumulative.png": "36ee8274205bb4a7a62a13c52d4db0dcbadf80a67db6623e7f7f678f9f793fef",
+    "ablations.png": "ed10ca038a9f8a172bfc9f2495230e13e91949cefecd32d7efac0afb4e3588e3",
+    "cost_sensitivity.png": "c662b02a74b5b83bacef52ece32ddaf3c1eee66d9758068ac3529328890e3c32",
+    "exposures_turnover.png": "62e2dc0bd7dbd87ada6d0d9d4cf80f2115107b51312fba1376b8ce5a73ebbea3",
+    "yearly.png": "44055e3180ab5a6aa8de3f1e71893c5a12a7ba95482a13c08a47d5ad6888be82",
+    "portfolio_performance.png": "9dc0ae99809f65eaf3401e56e81b5d0fd7b3ad55388b8678f11ccca26eaa8056",
+    "prediction_quality.png": "e2650454f24350c1d078ce13ad52582306b36d8ad967b655c40477e534915fd7",
+    "drawdown.png": "f75b422a48cc2e7322ccf38e41a28aa7650504a76cfa172ddcc1ad56f9badd85",
+    "rank_ic.png": "cf93779f686683cb0d673591a17269a9096df654e164fa8cda318e7ee5eb8859",
+    "alpha_correlation.png": "e18420b5376e9d828cc1d09670f076049468ab34cd519c144a767bc190706cb0"
+  }
+}

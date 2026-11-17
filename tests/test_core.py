@@ -102,6 +102,8 @@ def test_short_pnl_turnover_drift_and_zero(cfg,panel):
     _,f=build_features(panel,1);s=prepare_samples(panel,f,cfg);s=s.subset(np.arange(len(s.x))<10)
     t,_=backtest(s,np.zeros_like(s.y),cfg)
     assert np.max(np.abs(t.net_return))==0 and np.max(t.gross_exposure)==0
+    tq,_=backtest(s,np.zeros_like(s.y),cfg,quantile=True)
+    assert np.max(tq.gross_exposure)==0
     pred=s.x[:,:,0]*.01
     a,_=backtest(s,pred,{**cfg,"cost_bps":0})
     b,_=backtest(s,pred,{**cfg,"cost_bps":25})
@@ -126,6 +128,8 @@ def test_training_checkpoint_and_reproducibility(cfg,panel,tmp_path):
     np.testing.assert_allclose(model.predict(s.x),loaded.predict(s.x))
     d,h=train_mlp(s,{**c,"epochs":1},16,.5)
     assert h[-1]["gradient_norm"]>0 and h[-1]["prediction_change"]>0
+    repeated,_=train_mlp(s,{**c,"epochs":1},16,.5)
+    np.testing.assert_allclose(d.predict(s.x),repeated.predict(s.x),atol=1e-8,rtol=1e-8)
 
 def test_upstream_audited_behavior():
     upstream=ROOT/"third_party/Diffble-card-SR/src"
@@ -167,4 +171,9 @@ def test_same_problem_training_inference_solver_agreement(cfg):
     o=NeutralOptimizer(n,cfg);a=np.eye(n)*.03;mu=rng.normal(0,.003,n);prev=np.zeros(n);cap=np.ones(n)*.05;beta=rng.normal(1,.2,n)
     values=[mu,a,prev,cap,beta]
     w=o.differentiable(*[torch.tensor(v,dtype=torch.double) for v in values]).detach().numpy()
-    np.testing.assert_allclose(w,o.solve(*values),atol=2e-6)
+    direct=o.solve(*values)
+    # Different canonicalizations have slightly different weight accuracy even at the same
+    # objective/feasibility tolerances. Bound disagreement to 0.05bp of portfolio capital.
+    np.testing.assert_allclose(w,direct,atol=5e-6,rtol=0)
+    def objective(x):return (-mu@x+cfg["risk_aversion"]*np.sum((a@x)**2)+cfg["turnover_penalty"]*np.abs(x-prev).sum())/cfg["return_scale"]+1e-6*x@x
+    assert abs(objective(w)-objective(direct))<1e-8

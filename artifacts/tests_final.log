@@ -1,0 +1,30 @@
+...........F                                                             [100%]
+=================================== FAILURES ===================================
+____________ test_same_problem_training_inference_solver_agreement _____________
+
+cfg = {'name': 'limited_equity_v2', 'differentiable_solver': 'Clarabel', 'dataset': 'us_liquid_fixed_v1', 'start': '2013-01-01', ...}
+
+    def test_same_problem_training_inference_solver_agreement(cfg):
+        seed_all(221);rng=np.random.default_rng(221);n=8
+        o=NeutralOptimizer(n,cfg);a=np.eye(n)*.03;mu=rng.normal(0,.003,n);prev=np.zeros(n);cap=np.ones(n)*.05;beta=rng.normal(1,.2,n)
+        values=[mu,a,prev,cap,beta]
+        w=o.differentiable(*[torch.tensor(v,dtype=torch.double) for v in values]).detach().numpy()
+>       np.testing.assert_allclose(w,o.solve(*values),atol=2e-6)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-07, atol=2e-06
+E       
+E       Mismatched elements: 2 / 8 (25%)
+E       Mismatch at indices:
+E        [0]: 0.048361926225468886 (ACTUAL), 0.04835809699184159 (DESIRED)
+E        [1]: -0.0483619259985787 (ACTUAL), -0.048358096950097976 (DESIRED)
+E       Max absolute difference among violations: 3.82923363e-06
+E       Max relative difference among violations: 7.91849528e-05
+E        ACTUAL: array([ 4.836193e-02, -4.836193e-02, -5.000000e-02, -5.000000e-02,
+E               5.000000e-02, -2.679372e-10,  4.518775e-11,  5.000000e-02])
+E        DESIRED: array([ 4.835810e-02, -4.835810e-02, -5.000000e-02, -5.000000e-02,
+E               5.000000e-02, -4.228158e-11,  6.389788e-12,  5.000000e-02])
+
+tests/test_core.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_same_problem_training_inference_solver_agreement
+1 failed, 11 passed in 4.43s

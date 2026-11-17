@@ -1,0 +1,10 @@
+{
+  "source": "unmodified upstream data_generator.py",
+  "sha256": "220da4162f6b6d504d2e22b12807a932b3fc5e39b3759fb6a3c7ee3f172d0cf2",
+  "limitations": [
+    "current constituent selection",
+    "complete-history screen",
+    "implicit forward fill",
+    "author original snapshot unavailable"
+  ]
+}

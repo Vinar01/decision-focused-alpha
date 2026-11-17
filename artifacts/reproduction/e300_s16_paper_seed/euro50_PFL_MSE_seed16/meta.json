@@ -1,0 +1,26 @@
+{
+  "dataset": "euro50",
+  "method": "PFL",
+  "loss": "MSE",
+  "seed": 16,
+  "epochs": 300,
+  "batchsize": 32,
+  "window_size": 100,
+  "activation": "tanh",
+  "dropout": 0.1,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "data_suffix": "160101_251231",
+  "train_mse": 0.5524210929870605,
+  "test_mse": 1.1484342813491821,
+  "exp_name": "euro50_PFL_MSE_seed16",
+  "hidden_dims": [
+    256,
+    128
+  ],
+  "cuda": -1,
+  "paths": {
+    "model_pt": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s16_paper_seed/euro50_PFL_MSE_seed16/model.pt",
+    "training_summary_csv": "/Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s16_paper_seed/euro50_PFL_MSE_seed16/training_summary.csv"
+  }
+}

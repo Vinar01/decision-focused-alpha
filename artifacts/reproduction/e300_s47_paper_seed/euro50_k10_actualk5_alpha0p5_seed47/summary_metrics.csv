@@ -1,0 +1,2 @@
+dataset,method,selector,k_percent,actual_k,alpha,epochs,batchsize,seed,window_size,cov_mode,cov_shrinkage,cov_eps,cov_max_tries,sdr_solver,sdr_eps,sdr_max_iters,sdr_stride,test_avg_dfl_loss,test_avg_decision_loss,test_raw_sr,test_raw_mean,test_raw_mdd,test_avg_pfl_loss,test_avg_step_sr_raw,exp_name
+euro50,DFL,oscar,10,5,0.5,300,32,47,100,rolling,0.1,0.0001,8,,,,1,-0.0017834517930753022,-0.0017834517930753022,0.0687416405382809,0.0017834517930753022,0.4758058723476334,1.117953896522522,0.0013667340828885524,euro50_k10_actualk5_alpha0p5_seed47

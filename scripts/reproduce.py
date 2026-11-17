@@ -10,6 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from dfalpha.utils import ROOT, environment, sha256, save_json
 
+UPSTREAM_COMMIT = "8bc1e802b834bf82fe144e98cdd9e2227607c3e7"
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--download", action="store_true")
@@ -18,6 +20,9 @@ def main() -> None:
     p.add_argument("--attempt", default="initial")
     args = p.parse_args()
     upstream = ROOT / "third_party/Diffble-card-SR"
+    actual_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=upstream, text=True).strip()
+    if actual_commit != UPSTREAM_COMMIT:
+        raise RuntimeError(f"Expected pinned upstream {UPSTREAM_COMMIT}, found {actual_commit}")
     out = ROOT / "artifacts/reproduction"
     out.mkdir(parents=True, exist_ok=True)
     cmds = []
@@ -34,7 +39,8 @@ def main() -> None:
         if meta_path.exists():
             raise FileExistsError(f"Keep prior attempt; use a distinct configuration: {meta_path}")
         t0 = time.perf_counter()
-        meta = {"name": name, "status": "running", "command": [sys.executable, *cmd], "cwd": str(upstream), "environment": environment()}
+        meta = {"name": name, "status": "running", "command": [sys.executable, *cmd], "cwd": str(upstream),
+                "upstream_commit": actual_commit, "environment": environment()}
         data = upstream / "data/daily/euro50_160101_251231.csv"
         if data.exists(): meta["dataset_sha256"] = sha256(data)
         save_json(meta_path, meta)

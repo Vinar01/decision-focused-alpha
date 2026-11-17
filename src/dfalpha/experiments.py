@@ -128,12 +128,13 @@ def train(cfg: dict) -> Path:
         run.update(status="failed",exception=repr(exc),seconds=time.perf_counter()-start);save_json(root/"run.json",run);raise
     return root
 
-def evaluate(cfg: dict) -> Path:
+def evaluate(cfg: dict, revision: str = "evaluation_corrected") -> Path:
     root=ROOT/"artifacts"/cfg["name"];selection=json.loads((root/"selection.json").read_text())
     run=json.loads((root/"run.json").read_text())
     if sha256(root/"selection.json")!=run["selection_sha256"]:raise ValueError("Selection seal broken")
     if canonical_hash(cfg)!=selection["config_hash"]:raise ValueError("Config changed after selection")
-    output=root/"evaluation"
+    if not revision.replace("_","").isalnum():raise ValueError("Invalid evaluation directory")
+    output=root/revision
     if output.exists():raise FileExistsError("Keep prior test results; do not overwrite")
     output.mkdir()
     source=ROOT/"data/processed"/cfg["name"]/"samples.npz"
@@ -148,12 +149,13 @@ def evaluate(cfg: dict) -> Path:
             diag,series=signal_diagnostics(s.subset(masks[partition]));diag.to_csv(output/f"{fold['id']}_{partition}_signals.csv",index=False)
             series.to_parquet(output/f"{fold['id']}_{partition}_signal_series.parquet",index=False)
         paths={};ensemble={}
-        def record(method,key,pred,variant_cfg=cfg,hard_k=None,quantile=False):
+        def record(method,key,pred,variant_cfg=cfg,hard_k=None,quantile=False,is_score=False):
             trace,holdings=backtest(te,pred,variant_cfg,hard_k,quantile)
             path=output/f"{fold['id']}_{key}"
             trace.to_csv(str(path)+"_trace.csv",index=False);holdings.to_parquet(str(path)+"_holdings.parquet",index=False)
             row={"fold":fold["id"],"method":method,"run":key,"test_first_entry":str(te.entry.min().date()),"test_last_exit":str(te.exit.max().date()),
                  **metrics(trace,252/cfg["rebalance_sessions"]),**prediction_metrics(pred,te.y,te.eligible,sel["train_mean"])}
+            if is_score:row.update(mse=np.nan,oos_r2=np.nan)
             all_metrics.append(row);paths[key]=trace
             for year,g in trace.groupby(pd.to_datetime(trace.exit_time).dt.year):
                 year_rows.append({"fold":fold["id"],"method":method,"run":key,"year":year,**metrics(g,252/cfg["rebalance_sessions"])})
@@ -172,7 +174,9 @@ def evaluate(cfg: dict) -> Path:
             ensemble[method]=np.mean([t.net_return.to_numpy() for t in traces],axis=0)
         record("zero","zero",np.zeros_like(te.y))
         rng=np.random.default_rng(cfg["seeds"][0]);record("random","random",rng.normal(0,.005,te.y.shape))
-        with np.load(fd/"equal_signal_predictions.npz") as a:record("quantile","quantile",a["test"],quantile=True)
+        # A ranking portfolio must use raw ensemble scores. Zero calibrated return forecasts
+        # discard all ranking information and must not induce arbitrary alphabetical positions.
+        record("quantile","quantile",te.x.mean(axis=-1),quantile=True,is_score=True)
         for method in ("pfl","dfl"):
             key=sel["models"][method][0]
             with np.load(fd/(key+"_predictions.npz")) as a:pred=a["test"]
@@ -185,5 +189,7 @@ def evaluate(cfg: dict) -> Path:
     pd.DataFrame(comparisons).to_csv(output/"primary_comparisons.csv",index=False)
     pd.DataFrame(cost_rows).to_csv(output/"cost_sensitivity.csv",index=False)
     pd.DataFrame(year_rows).to_csv(output/"yearly.csv",index=False)
-    run.update(status="evaluated",evaluation_environment=environment());save_json(root/"run.json",run)
+    save_json(output/"evaluation_manifest.json",dict(config_hash=canonical_hash(cfg),selection_sha256=sha256(root/"selection.json"),revision=revision,
+               environment=environment(),checksums={p.name:sha256(p) for p in output.iterdir() if p.is_file()}))
+    run.update(status="evaluated",evaluation_environment=environment(),evaluation_directory=revision);save_json(root/"run.json",run)
     return output

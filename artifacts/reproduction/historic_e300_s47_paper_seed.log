@@ -1,0 +1,14 @@
+[INFO] Using CPU as requested (--cuda -1).
+[INFO] root=/Users/evi/Documents/ChatGPT/ICML thing/third_party/Diffble-card-SR | mode=historic | dataset=euro50 | selector=['oscar'] | seed=47
+[INFO] n_assets=47 | train=1947 | test=412 | cov_mode=rolling
+[INFO] historic mode has no randomness; ignoring --seed, using seed=0
+====================================================================================================
+[RUN 1/1] historic | euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0 | hist_mu=normalized
+[TEST|oscar|k=5] 100/412 solved | elapsed=0.4s
+[TEST|oscar|k=5] 200/412 solved | elapsed=0.7s
+[TEST|oscar|k=5] 300/412 solved | elapsed=1.0s
+[TEST|oscar|k=5] 400/412 solved | elapsed=1.3s
+[TEST|oscar|k=5] 412/412 solved | elapsed=1.4s
+[TEST|oscar|k=5] Avg DFL loss: -0.0027 | Raw SR: 0.0999 | Raw Mean: 0.002658 | Raw MDD: 0.3146
+[SAVE] /Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_oscar_k10_actualk5_alpha0p0_seed0
+[DONE] 1 new rows, 1 total -> /Users/evi/Documents/ChatGPT/ICML thing/artifacts/reproduction/e300_s47_paper_seed/euro50_HIST_batch/all_summary_metrics.csv

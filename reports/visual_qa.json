@@ -1,0 +1,15 @@
+{
+  "review_utc": "2026-11-17T19:36:35.880692+00:00",
+  "pdf_sha256": "5287c301b062cc2ee8caecd09d0eb355103b5ad1d5706f2450b779d05bd3d862",
+  "pages": 10,
+  "figures": 10,
+  "checks": [
+    "all pages rendered and reviewed in contact sheet",
+    "headings kept with following body",
+    "table and mathematical typography inspected",
+    "updated exposure page inspected at larger resolution",
+    "axes, dates, costs and limited-data labels present",
+    "five-seed source paragraph and ten-page regenerated PDF reviewed in contact sheet"
+  ],
+  "status": "passed"
+}

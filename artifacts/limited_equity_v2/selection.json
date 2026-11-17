@@ -1,0 +1,201 @@
+{
+  "config_hash": "ed04079cfccb481fac6a7ec9b11ea69ac898d06f25ade76ed09b8a1afe499954",
+  "folds": {
+    "f2020": {
+      "train_mean": 0.0017411293914542957,
+      "strongest_training_signal": "trend_consistency",
+      "models": {
+        "equal_signal": [
+          "equal_signal"
+        ],
+        "ic_signal": [
+          "ic_signal"
+        ],
+        "ridge": [
+          "ridge_1.0"
+        ],
+        "xgboost": [
+          "xgboost_2"
+        ],
+        "pfl": [
+          "mlp_a0.0_s16",
+          "mlp_a0.0_s37",
+          "mlp_a0.0_s47"
+        ],
+        "dfl": [
+          "mlp_a0.9_s16",
+          "mlp_a0.9_s37",
+          "mlp_a0.9_s47"
+        ],
+        "shuffled": [
+          "shuffled_s16"
+        ],
+        "remove_best_pfl": [
+          "remove_best_pfl_s16"
+        ],
+        "remove_best_dfl": [
+          "remove_best_dfl_s16"
+        ],
+        "remove_momentum_pfl": [
+          "remove_momentum_pfl_s16"
+        ],
+        "remove_momentum_dfl": [
+          "remove_momentum_dfl_s16"
+        ],
+        "single_signal": [
+          "single_signal"
+        ]
+      },
+      "selected_alpha": 0.9,
+      "alpha_validation_scores": {
+        "0.0": -1.0617021060796576,
+        "0.5": -1.1942264465038177,
+        "0.9": 0.07216851291830195,
+        "1.0": -1.400956350793914
+      },
+      "prediction_hashes": {
+        "mlp_a0.5_s16_predictions.npz": "c6d5279070a5418abd0c50f7cfc8d7baf720488719c166e16a3ddbb247bc277a",
+        "remove_momentum_pfl_s16_predictions.npz": "2c6e0e568b3b67e7f23e79c7a2a9f71ed06a7a4f8d215c07688b127e9025a13e",
+        "mlp_a0.5_s47_predictions.npz": "8105b4ecc8af3e301bb04e55fc2632131f8cf76ccd09d35c258cc81001b948b7",
+        "ridge_100.0_predictions.npz": "a140c6f63aac825444998f1b9ee583eeb0f993515d5344ce155e15a746dfa8f1",
+        "xgboost_2_predictions.npz": "0c749ef69c80152da896ad243702f63b3e515e4566a27eaf33af023f939a1ea3",
+        "mlp_a0.0_s16_predictions.npz": "bd712de0bfd3ddc6cd98d3cae9fa1aabc60099078933870c744c032934434735",
+        "mlp_a0.0_s47_predictions.npz": "869627b6ee1d713175df33b673652a083e151659cbb203d7d5100dbd0abf428d",
+        "mlp_a1.0_s37_predictions.npz": "42bdef90b137a605ed4ddec784593a8f0693282b966cb3433da1d2db480258db",
+        "xgboost_3_predictions.npz": "7b984b60f699f05fbd1caa61eb913e3ff6256da0f7df8d5ac1dd53ef935c290c",
+        "remove_best_pfl_s16_predictions.npz": "ab0c129bf0a26871dc4d0f41d9c2d74ab9dc17294701ab1633e559359ea74a68",
+        "mlp_a0.9_s47_predictions.npz": "e9421a7ea97ac40ea0a54a7811ac9f09b4a4680fde63a31a592d7f2162f422d8",
+        "xgboost_4_predictions.npz": "c51dcea814055e49615b7b9018a7cb1178521782d6c2a07121ec210b0a8e08af",
+        "ridge_10000.0_predictions.npz": "8df92d71dd32e4ce3d289de8147e9d3a16927a73b2b5de04a2b9ba87ad6cca9b",
+        "mlp_a0.9_s16_predictions.npz": "8ffa970354917e0537c2403ed549501dcf7761e46451d428a45e5c84300bb650",
+        "mlp_a0.9_s37_predictions.npz": "c93d214725047dd5e6624f7ee9189a9f7ac2bebc345e14e688eec4ff32cf0367",
+        "remove_best_dfl_s16_predictions.npz": "bf4ab4ff72d8e1e4292c6fc1bb077b82b9535709b0ecf0f57152c6056c126118",
+        "single_signal_predictions.npz": "a9891c84b03a4dcdac1eb57eb9c7d953536ca45655b931175c61213a1f739db7",
+        "mlp_a1.0_s47_predictions.npz": "5ad6f5d3eaf53d050fcbfc228df1cfb46d919447bdac31cfc835c1724dc351b8",
+        "mlp_a1.0_s16_predictions.npz": "8898847a943444edafad23648bac867f4c53c6701521d75172211f77321ab163",
+        "equal_signal_predictions.npz": "8c15bc330fc6bf599cc4da46c631b78a19f8c44672b431f7953e96f4b21ae646",
+        "remove_momentum_dfl_s16_predictions.npz": "145b6e7eb266c474e5c383d83d84c2593072629590f8c6f1c68f4904601f48c4",
+        "mlp_a0.0_s37_predictions.npz": "79f0f11e191db8705c3db514bc3624b8c30edd0c11db5bebfa0a82cf142dd218",
+        "shuffled_s16_predictions.npz": "58694a727d3619389958ee21d052e07e51e4c196ec6716dadacbe34a1e0d618d",
+        "ic_signal_predictions.npz": "918234b2ea9bc864acc6d826bfb4b38ce629a7c68b7439d24f2947d3c9373032",
+        "mlp_a0.5_s37_predictions.npz": "cf493dbc6c75c6813b4c0bb1560fdb1cbb76fef32b04376cd6ea7c5280d098c1",
+        "ridge_1.0_predictions.npz": "1c6a62cb922ee9e1f3fb814f455dec3f6476072adcdf872b33bce9e8b9c3e823"
+      }
+    },
+    "f2023": {
+      "train_mean": 0.002726225431318229,
+      "strongest_training_signal": "residual_rev",
+      "models": {
+        "equal_signal": [
+          "equal_signal"
+        ],
+        "ic_signal": [
+          "ic_signal"
+        ],
+        "ridge": [
+          "ridge_10000.0"
+        ],
+        "xgboost": [
+          "xgboost_3"
+        ],
+        "pfl": [
+          "mlp_a0.0_s16",
+          "mlp_a0.0_s37",
+          "mlp_a0.0_s47"
+        ],
+        "dfl": [
+          "mlp_a0.5_s16",
+          "mlp_a0.5_s37",
+          "mlp_a0.5_s47"
+        ],
+        "shuffled": [
+          "shuffled_s16"
+        ],
+        "remove_best_pfl": [
+          "remove_best_pfl_s16"
+        ],
+        "remove_best_dfl": [
+          "remove_best_dfl_s16"
+        ],
+        "remove_momentum_pfl": [
+          "remove_momentum_pfl_s16"
+        ],
+        "remove_momentum_dfl": [
+          "remove_momentum_dfl_s16"
+        ],
+        "single_signal": [
+          "single_signal"
+        ]
+      },
+      "selected_alpha": 0.5,
+      "alpha_validation_scores": {
+        "0.0": -0.5371372594394588,
+        "0.5": 0.8174471457764896,
+        "0.9": -0.4782138926522843,
+        "1.0": 0.4219277729921141
+      },
+      "prediction_hashes": {
+        "mlp_a0.5_s16_predictions.npz": "cb49febf603676d0a5c603fe0a4d828bf1bdd32475d9c540cabd114daa69460e",
+        "remove_momentum_pfl_s16_predictions.npz": "f686b8d1d2eae84da5fdb7ea995a676ffb637fc0c6ca61fd2ab260ee4aa59d0d",
+        "mlp_a0.5_s47_predictions.npz": "8895eaec21ce747284de73b0359e4e9aa04eec51af186200d38c58d0d3b79282",
+        "ridge_100.0_predictions.npz": "f28176291724fba4114d40c987fdf09c3dacd445be9e615968adaef30488e23f",
+        "xgboost_2_predictions.npz": "507c84cccab8c33d414251215fc5b3d147aaf2bc1b059d2bd6f869a4273b42c5",
+        "mlp_a0.0_s16_predictions.npz": "24e923446db1d6b903a61d90023658e7224df4b86f1c4754c5d6ac45c975f04e",
+        "mlp_a0.0_s47_predictions.npz": "0a979b7c755ce8507e630cf06bf730cab8553fcc1e7293217fc163c4e8f896b1",
+        "mlp_a1.0_s37_predictions.npz": "38f873cc011b163c8cea89b05b7471e93a6bcb5441310f75d5531cf2083449ec",
+        "xgboost_3_predictions.npz": "f13c0f68461661275cd0e1b0c6e1775acd438f89df2c172b3d1fa4aa2b14de3a",
+        "remove_best_pfl_s16_predictions.npz": "bde86b33672c2457edb6f24a7e76911e00663cdd1c74851d54afc2e73ad48792",
+        "mlp_a0.9_s47_predictions.npz": "4ddd249fcca372f06126d36d5d4e19e508e9e6c7347c561bfe0c3cea5a05c351",
+        "xgboost_4_predictions.npz": "516655be6d9133077827dfb5add851f53f951872f4c760cf2288f72305b6141b",
+        "ridge_10000.0_predictions.npz": "913f2aa7ec9519247a7927fb907bb08fe009bd4cfa419c5f2b4afe7f16000f74",
+        "mlp_a0.9_s16_predictions.npz": "0799e5305f4bb1f6b5f8b428eeecf408ae9df004b7c2589aa39760d4a5636cd3",
+        "mlp_a0.9_s37_predictions.npz": "bd616a6848bd10594376b12861f9f265085907fd2bf35b6d5da2069fd67490df",
+        "remove_best_dfl_s16_predictions.npz": "652f1f5b4fb215e66f71b48526828492a8f2e2f2f0af452cbe7d17e46eda86ff",
+        "single_signal_predictions.npz": "6ccbde12cb9c627440d3a330b1e52181740d5461c15f6343002267a0c85b0f63",
+        "mlp_a1.0_s47_predictions.npz": "02b79fa004b428cae29da66d4f9027ee17e9eb35efd9f4e2ce069cc310912152",
+        "mlp_a1.0_s16_predictions.npz": "d6504cfad448dae16953418c7fd3ec8d97c4627b87465e50d906ac437c32978a",
+        "equal_signal_predictions.npz": "7061ac255f7f8aa62128126e27739c6f19e7a2ef6ff0b058f56af94c3a2247bd",
+        "remove_momentum_dfl_s16_predictions.npz": "bbdeb6960b9391afd65aee6b17caadcf4e9662c0f7ae194dd6ec60ec38aa719e",
+        "mlp_a0.0_s37_predictions.npz": "bb935cc5f46f377136b4b664a82286e57684a6844e19935c06b0d115cdabfcd2",
+        "shuffled_s16_predictions.npz": "25dff85621981096fc5f75287325bc0f1ebf772ba2211011143770ca741ef2aa",
+        "ic_signal_predictions.npz": "b16c30d509a0540edf7402768440956246da9dad9aba8f7b51b1e4fd6dbeebe1",
+        "mlp_a0.5_s37_predictions.npz": "3b8777508a0c7eeeb522a28d5c36f2782cfa91a992fcc406fb9c1317ef78de5e",
+        "ridge_1.0_predictions.npz": "399fe4d696f7b57b959820e7098a79169583071797f9a2678f22037d49784e7e"
+      }
+    }
+  },
+  "environment": {
+    "utc": "2026-11-17T18:36:41.215335+00:00",
+    "python": "3.12.14",
+    "platform": "macOS-15.4.1-arm64-arm-64bit",
+    "git_commit": "25c042fdfd53e47c47a5c834853d7b450f14be83",
+    "git_dirty": true,
+    "source_hashes": {
+      "src/dfalpha/__init__.py": "63ceb7a6e2ad5f2f9c5ccd671c09df8ac98011b68c34c52bf466cf8268c76585",
+      "src/dfalpha/backtesting.py": "596bd806d2858edb0cfb26bba9c13cc571a3c7d69b8c64f3e6b12f46318f998e",
+      "src/dfalpha/cli.py": "0ca055f66803461cbc5ec1a19dc2e8f546eb00ff66eb30084eab59e0e5f6c39e",
+      "src/dfalpha/data.py": "c6438b03de33cc0289b001726d0e2e2d0106cc3b584d645a353ea56eeb8afad3",
+      "src/dfalpha/evaluation.py": "293f894b32b5b8d2659126c1a305a01c01dc024d8fbf8d889f79cddf0c730944",
+      "src/dfalpha/experiments.py": "263cdee77a8ceac1fe2e940989552a92b2993f66449ca0e799ada04cdeccccc5",
+      "src/dfalpha/features.py": "304fa64620f22df9612cac0a14a0d570c31c1b210d3eaaa379c18e30c6d54da7",
+      "src/dfalpha/models.py": "5948e13baafe6b34aabdeebd912bdf265bfb5a644af67069ebb304c835583de9",
+      "src/dfalpha/optimization.py": "982c26c93004c063aae1c665c3d8c0b6a949d6372f8fd78b309c70edc0ef383b",
+      "src/dfalpha/reporting.py": "acb7e493bd832b56b45e8d38268428381bb6ab240b691424275ba50e3b87d820",
+      "src/dfalpha/utils.py": "3cd62a969509d1397704caaa0b3735bff3a40baf1daa9c47d524d9f0cbb3ac10",
+      "scripts/benchmark_solver.py": "688bce5525e0aa1353c20b59f1ba4bf8a64367d4f3f3820f1496d383ba95bd61",
+      "scripts/download_data.py": "f69106706b333ad021460484a1f87841c2af4b2092709f3b5945281c4c6d4396",
+      "scripts/reproduce.py": "7edc2dbc299b02140492edea49f8f7ef25ed3b8592cf943ae86f1cfff11a9f97",
+      "scripts/smoke.py": "9daa825f7e52bfe0ed824b706f9ec3257106cab9c6d636f0c535bb9a4cf65a38"
+    },
+    "packages": {
+      "numpy": "2.4.1",
+      "pandas": "2.3.3",
+      "torch": "2.5.1",
+      "cvxpy": "1.7.3",
+      "cvxpylayers": "0.1.9",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "scs": "3.2.8"
+    }
+  }
+}

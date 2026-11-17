@@ -1,0 +1,44 @@
+{
+  "config_sha256": "74979741114e4087dddb55568e25c3869b928984d9a5862f7ab01ad6858878c0",
+  "word_counts": {
+    "50": 50,
+    "100": 100,
+    "200": 200
+  },
+  "claims": [
+    {
+      "claim": "f2020 DFL minus PFL net Sharpe",
+      "metric": "annualized seed-ensemble net Sharpe",
+      "dfl": -0.1950839943226294,
+      "baseline": -0.8255400544692542,
+      "difference": 0.6304560601466298,
+      "ci95_low": -1.355849514975073,
+      "ci95_high": 2.590116337854015,
+      "test_start": "2020-01-03",
+      "test_end": "2022-12-23",
+      "costs": "10bp trading,100bp annual borrow,50bp annual financing",
+      "config": "configs/study.json",
+      "command": "python -m dfalpha.cli evaluate --evaluation-dir evaluation_corrected",
+      "source": "artifacts/limited_equity_v2/evaluation_corrected/primary_comparisons.csv",
+      "source_sha256": "0086e1194c401751fd1ddcac7c291483b47ec4da870233f5fc7cdbd44d736094",
+      "code": "src/dfalpha/models.py; optimization.py; backtesting.py; evaluation.py; experiments.py"
+    },
+    {
+      "claim": "f2023 DFL minus PFL net Sharpe",
+      "metric": "annualized seed-ensemble net Sharpe",
+      "dfl": -0.8470912520507614,
+      "baseline": -1.4028666464309687,
+      "difference": 0.5557753943802147,
+      "ci95_low": -1.0268410378534487,
+      "ci95_high": 2.161585450815359,
+      "test_start": "2023-01-10",
+      "test_end": "2025-12-30",
+      "costs": "10bp trading,100bp annual borrow,50bp annual financing",
+      "config": "configs/study.json",
+      "command": "python -m dfalpha.cli evaluate --evaluation-dir evaluation_corrected",
+      "source": "artifacts/limited_equity_v2/evaluation_corrected/primary_comparisons.csv",
+      "source_sha256": "0086e1194c401751fd1ddcac7c291483b47ec4da870233f5fc7cdbd44d736094",
+      "code": "src/dfalpha/models.py; optimization.py; backtesting.py; evaluation.py; experiments.py"
+    }
+  ]
+}
