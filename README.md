@@ -10,6 +10,20 @@ A Python research framework comparing prediction-focused and decision-focused le
 - Chronological model selection, delayed execution, and trading, borrow, and financing costs.
 - Gradient, solver, causality, accounting, and synthetic integration checks.
 
+## How it fits together
+
+The feature pipeline produces causal inputs for conventional predictors and matched neural models. In the prediction-focused path, model fitting and portfolio construction are separate. In the decision-focused path, training passes through a differentiable optimization layer so the model can account for the downstream allocation objective.
+
+Both paths share chronological selection rules and an explicit costed backtest. Optimization constraints, pretrade position drift, and execution conventions are modeled as separate components. The source audit distinguishes the upstream methodology from the independent feature library, neutral-portfolio extension, and accounting changes in this repository.
+
+| Location | Responsibility |
+|---|---|
+| `src/dfalpha` | Features, models, optimization, and backtesting |
+| `configs` | Study settings and portfolio constraints |
+| `scripts` | Data acquisition, reproduction, and audit helpers |
+| `tests` | Gradients, feasibility, chronology, and accounting |
+| `docs` | Methodology, source attribution, and remaining work |
+
 ## Stack
 
 Python, PyTorch, CVXPY, CVXPYlayers, NumPy, pandas, scikit-learn, XGBoost, and pytest.
