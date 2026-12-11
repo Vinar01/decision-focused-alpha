@@ -1,26 +1,22 @@
 # Decision-Focused Alpha Learning
 
-A Python research project comparing prediction-focused and decision-focused learning for constrained, market-neutral portfolio construction. It independently extends and audits the methodology of Jeon et al. (ICML 2026); this project is not itself an ICML publication.
+A Python research framework comparing prediction-focused and decision-focused learning for constrained, market-neutral portfolio construction. It independently extends and audits Jeon et al.'s portfolio optimization methodology.
 
-## Implementation
+## Features
 
-- Thirty candidate features across momentum, reversal, volatility, liquidity, risk, and trend.
-- Ridge, XGBoost, and matched prediction-/decision-focused neural baselines.
+- Alpha features spanning momentum, reversal, volatility, liquidity, risk, and trend.
+- Ridge, XGBoost, and matched prediction-focused and decision-focused neural baselines.
 - Differentiable convex optimization with dollar, gross, name, volatility, beta, and capacity constraints.
-- Chronological selection, delayed execution, trading/borrow/financing costs, and paired uncertainty estimates.
-- Solver, gradient, causality, accounting, and synthetic integration checks.
+- Chronological model selection, delayed execution, and trading, borrow, and financing costs.
+- Gradient, solver, causality, accounting, and synthetic integration checks.
 
-![Executed net wealth paths](reports/figures/cumulative.png)
+## Stack
 
-## Results and status
-
-The limited-data pipeline is executed: 36 stocks, two held-out periods, three neural seeds, and 54 strategy/seed/ablation records. DFL net Sharpe was **−0.195** and **−0.847** across the two periods. Its estimated advantage over PFL was inconclusive: both paired confidence intervals include zero.
-
-**Incomplete:** point-in-time constituents and delistings, broader universe/constraint robustness, additional paper configurations, and prospective validation. The survivor-selected data and modeled execution do not support a production-readiness claim.
+Python, PyTorch, CVXPY, CVXPYlayers, NumPy, pandas, scikit-learn, XGBoost, and pytest.
 
 ## Run
 
-Python 3.12; CPU execution is supported.
+Requires Python 3.12. CPU execution is supported.
 
 ```bash
 python3.12 -m venv .venv
@@ -31,13 +27,10 @@ make test
 make smoke
 ```
 
-Raw vendor data, checkpoints, and the upstream checkout are excluded. The [detailed guide](docs/project-guide.md) explains data acquisition, upstream restoration, and experiment replay; the upstream audit test requires that pinned checkout.
+Raw vendor data, checkpoints, and the upstream checkout are excluded. The project guide covers data acquisition, restoring the pinned upstream source, and experiment replay.
 
-## Evidence and design
+## Documentation
 
-[Publication checks](docs/publication-checks.md)
+[Methods](docs/methodology.md) · [Project guide](docs/project-guide.md) · [Technical report](reports/research_report.md) · [Source audit](docs/paper_analysis.md) · [Development status](docs/acceptance.md)
 
-
-[Research report](reports/research_report.md) · [Methods](docs/methodology.md) · [Primary comparisons](reports/tables/primary_comparisons.csv) · [Verified claims](docs/resume_evidence.md) · [Acceptance and remaining work](docs/acceptance.md)
-
-[Paper analysis](docs/paper_analysis.md) documents the source audit and independent changes. The [project MIT license](LICENSE) does not replace upstream notices or grant rights to vendor data.
+The [project MIT license](LICENSE) does not replace upstream notices or grant rights to vendor data. This independent project is not itself an ICML publication.
