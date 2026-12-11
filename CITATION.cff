@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the original paper for OSCAR/DFL methodology; cite this repository separately for its audit and extension."
 title: "Decision-Focused Alpha Learning and Market-Neutral Portfolio Optimization"
 authors:
-  - name: "Decision-Focused Alpha project contributors"
+  - name: "Vinar01"
 type: software
 version: 0.1.0
 license: MIT
@@ -23,3 +23,5 @@ references:
         given-names: Woo Chang
     year: 2026
     url: "https://proceedings.mlr.press/v306/jeon26a.html"
+
+repository-code: "https://github.com/Vinar01/decision-focused-alpha"
